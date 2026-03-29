@@ -30,7 +30,7 @@ def daily_blocker():
 if data_file.exists():
     print("!!!!-- WARNING --!!!!\nThis file exists, the data that you will type is going to be appended not overwritten.")
     with open("database.txt", 'a') as file:
-        file.write("DAILY BLOCKER:\n")
+        file.write("DAILY BLOCKER:")
     with open("database.txt", 'a', encoding= "utf-8") as file:
         file.write(f"{daily_blocker()}\n")
 def read_feature():
