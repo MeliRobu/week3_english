@@ -23,16 +23,17 @@ Vocabulary integration: Write a short paragraph describing your script's logic u
 from pathlib import Path
 
 data_file= Path("database.txt")
-
 def daily_blocker():
     answer= input("\nWrite your daily blocker: ")
     return answer
 if data_file.exists():
     print("!!!!-- WARNING --!!!!\nThis file exists, the data that you will type is going to be appended not overwritten.")
-    with open("database.txt", 'a') as file:
-        file.write("DAILY BLOCKER:")
-    with open("database.txt", 'a', encoding= "utf-8") as file:
-        file.write(f"{daily_blocker()}\n")
+else:   
+    with open("database.txt", 'w') as file:
+        file.write("DAILY BLOCKER:\n")
+
+with open("database.txt", 'a', encoding= "utf-8") as file:
+    file.write(f"DAILY BLOCKER: {daily_blocker()}\n")
 def read_feature():
     try: 
         read_file = int(input("\nDo you want to watch the file?\n1.Yes\n2.No \nSelect a number : "))
@@ -56,3 +57,13 @@ def read_feature():
         read_feature()
     
 read_feature()
+"""
+I would report the file error through Slack because it is an immediate blocker and requires quick visibility.
+The message would clearly describe the issue, including the file name and the error encountered, so the team can understand it quickly.
+I would remain courteous by asking for assistance and thanking the team in advance for their support.
+
+The script uses conditional logic to verify whether the file exists before performing read operations. 
+By calling Path("database.txt").exists(), the program prevents errors and displays a message when there is no data available to fetch. 
+It also includes a warning message to inform the user that any new input will be appended instead of overwritten, protecting existing data. 
+Additionally, a try/except block handles invalid user input and ensures the program continues running without crashing.
+"""

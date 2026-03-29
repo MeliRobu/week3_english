@@ -1,2 +1,2 @@
-DAILY BLOCKER:merge conflict
-DAILY BLOCKER:bug
+DAILY BLOCKER: Merge conflict
+DAILY BLOCKER: bug
